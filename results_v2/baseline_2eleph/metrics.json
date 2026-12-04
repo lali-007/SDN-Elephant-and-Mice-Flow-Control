@@ -1,0 +1,86 @@
+{
+  "scenario": "baseline_2eleph",
+  "category": "success",
+  "desc": "No scheduler (ONOS shortest-path only), 2 elephants",
+  "scheduler": {
+    "enabled": false,
+    "threshold_mb": 2.0,
+    "adaptive": false,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 12.39,
+  "loss_pct": 0.15,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.14,
+      "p50_ms": 4.07,
+      "p95_ms": 4.39,
+      "p99_ms": 4.45,
+      "max_ms": 4.46,
+      "jitter_ms": 0.12,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 159,
+      "mean_ms": 38.11,
+      "p50_ms": 4.51,
+      "p95_ms": 86.23,
+      "p99_ms": 116.0,
+      "max_ms": 118.0,
+      "jitter_ms": 34.63,
+      "pct_under_10ms": 51.6
+    },
+    "steady": {
+      "count": 68,
+      "mean_ms": 47.73,
+      "p50_ms": 44.63,
+      "p95_ms": 97.5,
+      "p99_ms": 102.33,
+      "max_ms": 103.0,
+      "jitter_ms": 42.91,
+      "pct_under_10ms": 50.0
+    },
+    "loaded": {
+      "count": 247,
+      "mean_ms": 42.0,
+      "p50_ms": 4.51,
+      "p95_ms": 103.7,
+      "p99_ms": 114.62,
+      "max_ms": 118.0,
+      "jitter_ms": 38.37,
+      "pct_under_10ms": 51.0
+    },
+    "sla_violation_s": 6.1
+  },
+  "rpc": {},
+  "bulk": {
+    "elephant": {
+      "flows": 2,
+      "mean_goodput_mbps": 19.79,
+      "sum_goodput_mbps": 39.57,
+      "mean_fct_s": 12.13,
+      "p95_fct_s": 12.14,
+      "max_fct_s": 12.14,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 0,
+    "elephant_demotions": 0,
+    "false_positive_demotions": 0,
+    "medium_or_swarm_demotions": 0,
+    "detect_delay_mean_s": null,
+    "detect_delay_max_s": null,
+    "install_latency_mean_ms": null,
+    "distinct_bulk_paths": 0,
+    "reroutes": 0,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": null,
+    "adaptive_mode_entered": false,
+    "peak_primary_link_util": 0.985
+  },
+  "link_failure": {}
+}

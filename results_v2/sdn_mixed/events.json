@@ -1,0 +1,112 @@
+{
+  "threshold_mb": 2.0,
+  "poll_interval_s": 0.5,
+  "enable_meter": false,
+  "adaptive": false,
+  "topo": "fabric",
+  "start_epoch": 1795523243.6054862,
+  "total_demotions": 3,
+  "events": [
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523251.6412468,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 54326,
+      "dport": 5000,
+      "bytes_at_detection": 4116858,
+      "mb_at_detection": 4.117,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 6.41,
+      "reason": "byte-threshold"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523251.647375,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 52172,
+      "dport": 5100,
+      "bytes_at_detection": 4054458,
+      "mb_at_detection": 4.054,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.02,
+      "reason": "byte-threshold"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523251.652874,
+      "src_ip": "10.0.0.8",
+      "dst_ip": "10.0.0.12",
+      "proto": 6,
+      "sport": 42230,
+      "dport": 5200,
+      "bytes_at_detection": 2739482,
+      "mb_at_detection": 2.739,
+      "secondary_path": [
+        "of:0000000000000006",
+        "of:000000000000000a",
+        "of:000000000000000b",
+        "of:0000000000000008"
+      ],
+      "install_latency_ms": 5.4,
+      "reason": "byte-threshold"
+    }
+  ],
+  "control_events": [
+    {
+      "t": 0.0,
+      "epoch": 1795523243.6054847,
+      "kind": "info",
+      "msg": "Controller started: threshold=2 MB, adaptive=off, meter=off"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523251.6412928,
+      "kind": "demote",
+      "msg": "10.0.0.2:54326\u219210.0.0.6:5000 4.12 MB \u21d2 s3 -> s9 -> s10 -> s5 (byte-threshold)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523251.647416,
+      "kind": "demote",
+      "msg": "10.0.0.4:52172\u219210.0.0.10:5100 4.05 MB \u21d2 s4 -> s9 -> s11 -> s7 (byte-threshold)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523251.6529047,
+      "kind": "demote",
+      "msg": "10.0.0.8:42230\u219210.0.0.12:5200 2.74 MB \u21d2 s6 -> s10 -> s11 -> s8 (byte-threshold)"
+    },
+    {
+      "t": 24.0,
+      "epoch": 1795523267.6593869,
+      "kind": "release",
+      "msg": "10.0.0.2:54326\u219210.0.0.6:5000 released (flow finished / idle)"
+    },
+    {
+      "t": 25.0,
+      "epoch": 1795523268.6816492,
+      "kind": "release",
+      "msg": "10.0.0.4:52172\u219210.0.0.10:5100 released (flow finished / idle)"
+    },
+    {
+      "t": 25.0,
+      "epoch": 1795523268.692372,
+      "kind": "release",
+      "msg": "10.0.0.8:42230\u219210.0.0.12:5200 released (flow finished / idle)"
+    }
+  ]
+}

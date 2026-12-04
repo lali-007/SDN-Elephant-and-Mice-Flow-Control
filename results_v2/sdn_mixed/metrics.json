@@ -1,0 +1,111 @@
+{
+  "scenario": "sdn_mixed",
+  "category": "success",
+  "desc": "Scheduler ON: 3 elephants + 6 medium flows + RPC mice (FCT)",
+  "scheduler": {
+    "enabled": true,
+    "threshold_mb": 2.0,
+    "adaptive": false,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 12.32,
+  "loss_pct": 0.15,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.12,
+      "p50_ms": 4.07,
+      "p95_ms": 4.32,
+      "p99_ms": 4.38,
+      "max_ms": 4.42,
+      "jitter_ms": 0.09,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 159,
+      "mean_ms": 18.05,
+      "p50_ms": 4.04,
+      "p95_ms": 95.24,
+      "p99_ms": 119.94,
+      "max_ms": 127.0,
+      "jitter_ms": 14.41,
+      "pct_under_10ms": 76.7
+    },
+    "steady": {
+      "count": 68,
+      "mean_ms": 4.05,
+      "p50_ms": 4.04,
+      "p95_ms": 4.17,
+      "p99_ms": 4.19,
+      "max_ms": 4.19,
+      "jitter_ms": 0.04,
+      "pct_under_10ms": 100.0
+    },
+    "loaded": {
+      "count": 247,
+      "mean_ms": 13.06,
+      "p50_ms": 4.04,
+      "p95_ms": 76.13,
+      "p99_ms": 116.08,
+      "max_ms": 127.0,
+      "jitter_ms": 9.27,
+      "pct_under_10ms": 85.0
+    },
+    "sla_violation_s": 1.9
+  },
+  "rpc": {
+    "baseline": {
+      "count": 16,
+      "mean_ms": 16.99,
+      "p95_ms": 18.58,
+      "p99_ms": 18.96,
+      "max_ms": 19.05
+    },
+    "loaded": {
+      "count": 18,
+      "mean_ms": 16.24,
+      "p95_ms": 17.54,
+      "p99_ms": 17.65,
+      "max_ms": 17.68
+    },
+    "errors": 0
+  },
+  "bulk": {
+    "elephant": {
+      "flows": 3,
+      "mean_goodput_mbps": 20.32,
+      "sum_goodput_mbps": 60.97,
+      "mean_fct_s": 11.82,
+      "p95_fct_s": 12.19,
+      "max_fct_s": 12.25,
+      "errors": 0
+    },
+    "medium": {
+      "flows": 6,
+      "mean_goodput_mbps": 42.1,
+      "sum_goodput_mbps": 252.63,
+      "mean_fct_s": 0.29,
+      "p95_fct_s": 0.61,
+      "max_fct_s": 0.71,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 3,
+    "elephant_demotions": 3,
+    "false_positive_demotions": 0,
+    "medium_or_swarm_demotions": 0,
+    "detect_delay_mean_s": 2.08,
+    "detect_delay_max_s": 2.09,
+    "install_latency_mean_ms": 5.9,
+    "distinct_bulk_paths": 3,
+    "reroutes": 0,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": null,
+    "adaptive_mode_entered": false,
+    "peak_primary_link_util": 0.978
+  },
+  "link_failure": {}
+}

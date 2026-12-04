@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SDN Elephant vs Mice - Live Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0F172A;--card:#1E293B;--line:#334155;--text:#E2E8F0;--mute:#94A3B8;--ok:#10B981;--warn:#F59E0B;--bad:#EF4444;--ele:#A855F7;--blue:#3B82F6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Segoe UI,system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:16px;margin:0 12px 0 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:96px}
+.chip b{display:block;font-size:17px}.chip span{color:var(--mute);font-size:11px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;padding:12px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card h2{font-size:12px;margin:0 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:3px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}.el{color:var(--ele);font-weight:600}.me{color:var(--warn)}.mo{color:var(--mute)}
+#feed{max-height:230px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+#feed div{padding:2px 0;border-bottom:1px solid #2b3a52}.k-demote{color:#C084FC}.k-link_down,.k-fallback{color:var(--bad)}.k-reroute{color:var(--warn)}.k-mode{color:#38BDF8}.k-release,.k-link_up{color:var(--ok)}
+.legend{display:flex;gap:14px;color:var(--mute);font-size:11px;margin-top:4px;flex-wrap:wrap}.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
+#banner{display:none;margin:0 18px;padding:8px 12px;border-radius:8px;background:#7F1D1D;border:1px solid var(--bad)}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>SDN Elephant vs. Mice<br><span style="color:var(--mute);font-weight:400;font-size:11px" id="sub">connecting…</span></h1>
+<div class="chip"><span>controller mode</span><b id="c-mode">–</b></div>
+<div class="chip"><span>elephant threshold</span><b id="c-thr">–</b></div>
+<div class="chip"><span>demoted (active / total)</span><b id="c-dem">–</b></div>
+<div class="chip"><span>express busiest link</span><b id="c-pu">–</b></div>
+<div class="chip"><span>bulk busiest link</span><b id="c-bu">–</b></div>
+<div class="chip"><span>mice RTT now</span><b id="c-rtt">–</b></div>
+<div class="chip"><span>links down</span><b id="c-down">–</b></div></header>
+<div id="banner"></div>
+<div class="grid">
+ <div style="display:grid;gap:12px;align-content:start">
+ <div class="card"><h2>Topology: link utilisation &amp; demoted elephant paths</h2>
+  <svg id="topo" viewBox="0 0 1000 560" width="100%"></svg>
+  <div class="legend"><span><i style="background:#94A3B8"></i>idle (0%)</span><span>0%<i style="width:120px;margin:0 6px;background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444)"></i>100% load</span><span><i style="background:#A855F7"></i>elephant path (overlay)</span><span><i style="background:#EF4444;opacity:.5"></i>link down (dashed)</span></div></div>
+  <div class="card" id="xfer"><h2>Transfer: click a host on the topology to send, then another to receive <span id="mn" style="font-weight:400;font-size:11px"></span></h2>
+   <div style="font-size:14px;margin:4px 0 8px"><b id="x-src" style="color:#22C55E">pick sender</b> &rarr; <b id="x-dst" style="color:#F59E0B">pick receiver</b> <a href="#" onclick="selReset();return false" style="font-size:11px;margin-left:8px">reset</a> <button onclick="abortAll()" style="float:right;padding:3px 10px;background:#7F1D1D;color:#fff;border:0;border-radius:5px;cursor:pointer;font-size:11px">Abort ALL transfers</button></div>
+   <div id="runlist" style="font-size:11px;margin-bottom:6px"></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px">
+    <label>mode<select id="p-mode" onchange="modeSw()"><option value="size">by data size</option><option value="time">by duration</option></select></label>
+    <label id="l-size">size<input id="p-size" type="number" value="50" min="0" step="any"></label>
+    <label id="l-unit">unit<select id="p-unit"><option>KB</option><option selected>MB</option><option>GB</option></select></label>
+    <label id="l-dur" style="display:none">duration (s)<input id="p-dur" type="number" value="20" min="1"></label>
+    <label>protocol<select id="p-proto" onchange="modeSw()"><option>tcp</option><option>icmp</option></select></label>
+    <label id="l-flows">parallel flows<input id="p-flows" type="number" value="1" min="1" max="60"></label>
+    <label>mice ping a:b (opt.)<input id="p-ping" placeholder="h3:h9"></label>
+    <button id="p-go" onclick="sendPdu()" style="align-self:end;padding:7px;background:#3B82F6;color:#fff;border:0;border-radius:6px;cursor:pointer" disabled>Send</button></div>
+   <div id="live" style="display:none;margin-top:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span id="lv-title"></span><span><span id="lv-state"></span> <button id="lv-abort" onclick="abortPdu()" style="display:none;margin-left:8px;padding:3px 10px;background:#EF4444;color:#fff;border:0;border-radius:5px;cursor:pointer">Abort</button></span></div>
+    <div style="background:#1E293B;border-radius:6px;height:16px;margin:6px 0;overflow:hidden"><div id="lv-bar" style="height:100%;width:0;background:#3B82F6;transition:width .25s"></div></div>
+    <div id="lv-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px"></div>
+    <svg id="lv-chart" viewBox="0 0 520 130" width="100%" style="margin-top:6px"></svg>
+    <div id="lv-ctl" style="font-size:12px;margin-top:4px"></div>
+    <pre id="lv-final" style="white-space:pre-wrap;font-size:11px;margin:6px 0 0"></pre></div></div>
+ </div>
+ <div style="display:grid;gap:12px;align-content:start">
+  <div class="card"><h2>Mice latency (ICMP probes) vs 10 ms SLA, last 60 s</h2><svg id="rtt" viewBox="0 0 520 200" width="100%"></svg><div class="legend" id="rtt-legend"></div></div>
+  <div class="card"><h2>Tracked flows (top by volume)</h2><table><thead><tr><th>class</th><th>flow</th><th>MB</th><th>Mbps</th><th>path</th></tr></thead><tbody id="flows"></tbody></table></div>
+  <div class="card"><h2>Controller event feed</h2><div id="feed"></div></div>
+  <div class="card"><h2>Test cases (14) &amp; measured results</h2><table><thead><tr><th>scenario</th><th>type</th><th>mice P95 ms</th><th>&lt;10 ms</th><th>demot.</th><th>what it shows</th></tr></thead><tbody id="sc"></tbody></table></div>
+ </div></div>
+<script>
+const $=id=>document.getElementById(id);let META={},cur=null;
+const COLORS=["#38BDF8","#F472B6","#FBBF24","#34D399"];
+async function meta(kind){if(!META[kind]){META[kind]=await (await fetch('/api/meta/'+kind)).json();drawStatic(META[kind]);}cur=META[kind];}
+// Links between two switches on the same row that would pass over a third switch are drawn as arcs,
+// so e.g. PB1-PB3 and PB1-BC do not lie on top of PB1-PB2 / PB2-PB3.
+function seg(a,b,nodes){if(Math.abs(a.y-b.y)<5){const lo=Math.min(a.x,b.x),hi=Math.max(a.x,b.x);
+ if(nodes.some(n=>n.role!='host'&&n!==a&&n!==b&&Math.abs(n.y-a.y)<5&&n.x>lo&&n.x<hi)){const sag=0.14*(hi-lo);
+  return `M${a.x} ${a.y} Q${(a.x+b.x)/2} ${a.y+2*sag} ${b.x} ${b.y}`;}}return `M${a.x} ${a.y} L${b.x} ${b.y}`;}
+function drawStatic(m){const s=$('topo');let h='';const N={};m.nodes.forEach(n=>N[n.name]=n);
+ h+='<g id="links">';m.links.forEach((l,i)=>{const a=N[l.a],b=N[l.b];h+=`<path id="L-${l.a}-${l.b}" d="${seg(a,b,m.nodes)}" fill="none" stroke="${l.kind=='access'?'#475569':'#94A3B8'}" stroke-width="${l.kind=='express'?4:l.kind=='bulk'?6:1.5}" stroke-linecap="round"/>`});h+='</g><g id="ov"></g>';
+ m.nodes.forEach(n=>{const c={express:'#3B82F6',bulk:'#8B5CF6',leaf:'#14B8A6',host:'#64748B'}[n.role];
+  if(n.role=='host')h+=`<g class="hostn" style="cursor:pointer" onclick="selHost('${n.name}')"><circle id="H-${n.name}" cx="${n.x}" cy="${n.y}" r="11" fill="${c}" stroke="none" stroke-width="3"/><text x="${n.x}" y="${n.y+3.5}" font-size="9" text-anchor="middle" fill="#fff" pointer-events="none">${n.label}</text></g>`;
+  else h+=`<rect x="${n.x-26}" y="${n.y-15}" width="52" height="30" rx="7" fill="${c}"/><text x="${n.x}" y="${n.y-2}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">${n.label}</text><text x="${n.x}" y="${n.y+10}" font-size="9" text-anchor="middle" fill="#E2E8F0" opacity=".85">${n.name}</text>`});
+ h+=`<text x="12" y="24" fill="#94A3B8" font-size="11">EXPRESS plane (mice)</text><text x="12" y="112" fill="#94A3B8" font-size="11">BULK plane (demoted elephants)</text>`;s.innerHTML=h;selRender();}
+// idle (<0.5 %) = grey; otherwise a continuous gradient green (0) -> yellow (50 %) -> red (100 %)
+const GRAD=[[0,[16,185,129]],[.5,[245,158,11]],[1,[239,68,68]]];
+function ucol(u){if(!(u>=.005))return '#94A3B8';u=Math.min(u,1);let i=u<=.5?0:1;const[a,ca]=GRAD[i],[b,cb]=GRAD[i+1],t=(u-a)/(b-a);
+ return 'rgb('+ca.map((c,k)=>Math.round(c+(cb[k]-c)*t)).join(',')+')';}
+function drawState(d){const st=d.state;LAST_STATE=st;if(!st){$('sub').textContent='waiting for controller (run flow_scheduler.py)…';return;}
+ $('sub').textContent='LIVE · topology '+st.topo+' · t='+st.t.toFixed(1)+' s'+(d.fresh?'':' · STALE');
+ $('c-mode').textContent=st.mode;$('c-mode').style.color=st.mode.startsWith('ADAPT')?'#38BDF8':'';
+ $('c-thr').textContent=st.threshold_mb+' MB';$('c-dem').textContent=st.demoted_active+' / '+st.demoted_total;
+ const pu=st.primary_max_util;$('c-pu').textContent=(pu*100).toFixed(0)+'%';$('c-pu').style.color=ucol(pu);
+ const bu=st.bulk_max_util;$('c-bu').textContent=(bu*100).toFixed(0)+'%';$('c-bu').style.color=ucol(bu);
+ $('c-down').textContent=st.links_down;$('c-down').style.color=st.links_down?'#EF4444':'';
+ const bn=$('banner');if(!d.fresh){bn.style.display='block';bn.style.background='#78350F';bn.textContent='CONTROLLER NOT RUNNING (last update '+st.stale_s+' s ago): start  python3 flow_scheduler.py --adaptive  to see flows, demotions and link load';}else if(st.boundary_alert){bn.style.background='';bn.style.display='block';bn.textContent='BOUNDARY CONGESTION: express plane saturated but no flow is over the '+st.threshold_mb+' MB threshold, so nothing is moved'+(st.adaptive?'':' (start the controller with --adaptive to handle this)');}else bn.style.display='none';
+ st.links.forEach(l=>{const e=$(`L-${l.a}-${l.b}`)||$(`L-${l.b}-${l.a}`);if(!e)return;e.setAttribute('stroke',l.up?ucol(l.util):'#EF4444');e.setAttribute('stroke-dasharray',l.up?'':'6 5');e.setAttribute('opacity',l.up?1:.6);const t=`${l.a}↔${l.b}: ${l.mbps} / ${l.cap} Mbps`;e.innerHTML=`<title>${t}</title>`;});
+ // elephant path overlay
+ let ov='';const N={};cur.nodes.forEach(n=>N[n.name]=n);
+ st.flows.filter(f=>f.cls=='elephant'&&f.path).forEach((f,i)=>{const p=f.path.split(' → ');for(let k=0;k<p.length-1;k++){const a=N[p[k]],b=N[p[k+1]];if(a&&b)ov+=`<path d="${seg(a,b,cur.nodes)}" fill="none" stroke="#C084FC" stroke-width="3" opacity=".95" stroke-linecap="round" stroke-dasharray="2 10" stroke-dashoffset="${-(Date.now()/60%24)}"/>`}});
+ TX_PATH.forEach(pp=>{const q=pp.split(' → ');for(let k=0;k<q.length-1;k++){const a=N[q[k]],b=N[q[k+1]];if(a&&b)ov+=`<path d="${seg(a,b,cur.nodes)}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".9"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="0.6s" repeatCount="indefinite"/></path>`;}});
+ $('ov').innerHTML=ov;
+ $('flows').innerHTML=st.flows.slice(0,12).map(f=>`<tr><td class="${f.cls=='elephant'?'el':f.cls=='medium'?'me':'mo'}">${f.cls}</td><td>${f.src.split('.').pop()}:${f.sport}→${f.dst.split('.').pop()}:${f.dport}</td><td>${f.mb}</td><td>${f.mbps}</td><td>${f.path||''}</td></tr>`).join('');
+ const fd=$('feed');fd.innerHTML=st.events.slice().reverse().map(e=>`<div class="k-${e.kind}">[${e.t.toFixed(1)}s] ${e.msg}</div>`).join('');}
+function drawRtt(d){const s=$('rtt'),W=520,H=200,L=34,B=22,T=8;const keys=Object.keys(d.rtt);let h='';const ymax=Math.max(20,...keys.flatMap(k=>d.rtt[k].filter(p=>p[0]>=d.now-60).map(p=>p[1])));const Y=v=>H-B-(Math.min(v,ymax)/ymax)*(H-B-T),X=t=>L+((t-(d.now-60))/60)*(W-L-6);
+ for(let i=0;i<=4;i++){const v=ymax*i/4;h+=`<line x1="${L}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#334155"/><text x="${L-4}" y="${Y(v)+3}" font-size="9" fill="#94A3B8" text-anchor="end">${v.toFixed(0)}</text>`}
+ h+=`<line x1="${L}" x2="${W-6}" y1="${Y(10)}" y2="${Y(10)}" stroke="#EF4444" stroke-dasharray="5 4"/><text x="${W-8}" y="${Y(10)-3}" font-size="9" fill="#EF4444" text-anchor="end">10 ms SLA</text>`;
+ let lg='',last=null;keys.forEach((k,i)=>{const pts=d.rtt[k];if(!pts.length)return;const c=COLORS[i%4];h+=`<polyline fill="none" stroke="${c}" stroke-width="1.5" points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;lg+=`<span><i style="background:${c}"></i>${k}</span>`;last=pts[pts.length-1][1];});
+ s.innerHTML=h;$('rtt-legend').innerHTML=lg||'no RTT feed yet: run rtt_probe.py (see README)';
+ if(last!==null){$('c-rtt').textContent=last.toFixed(1)+' ms';$('c-rtt').style.color=last>=10?'#EF4444':'#10B981';}}
+async function tick(){try{const d=await (await fetch('/api/state')).json();if(d.state){await meta(d.state.topo);drawState(d);}else drawState(d);drawRtt(d);}catch(e){$('sub').textContent='dashboard server unreachable';}setTimeout(tick,500);}
+let SEL={src:null,dst:null},CUR=null,LAST_STATE=null;
+function selRender(){for(const n of document.querySelectorAll('.hostn circle')){n.setAttribute('stroke','none');}
+ if(SEL.src&&$('H-'+SEL.src)){$('H-'+SEL.src).setAttribute('stroke','#22C55E');}
+ if(SEL.dst&&$('H-'+SEL.dst)){$('H-'+SEL.dst).setAttribute('stroke','#F59E0B');}
+ $('x-src').textContent=SEL.src||'pick sender';$('x-dst').textContent=SEL.dst||'pick receiver';
+ $('p-go').disabled=!(SEL.src&&SEL.dst);}
+function selHost(h){if(!SEL.src||(SEL.src&&SEL.dst)){SEL={src:h,dst:null};}else if(h!==SEL.src){SEL.dst=h;}selRender();$('xfer').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function selReset(){SEL={src:null,dst:null};selRender();}
+function modeSw(){const t=$('p-mode').value=='time',ic=$('p-proto').value=='icmp';$('l-dur').style.display=t?'':'none';$('l-size').style.display=$('l-unit').style.display='';
+ $('l-flows').style.display=ic?'none':'';if(ic){if($('p-unit').options.length!=1){$('p-unit').innerHTML='<option>B</option>';$('p-size').value=56;}}else if($('p-unit').options.length<3){$('p-unit').innerHTML='<option>KB</option><option selected>MB</option><option>GB</option>';}
+ if(t&&!ic){$('l-size').style.display=$('l-unit').style.display='none';}}
+async function sendPdu(){const ic=$('p-proto').value=='icmp',t=$('p-mode').value=='time';
+ const b={src:SEL.src,dst:SEL.dst,proto:$('p-proto').value,size:t&&!ic?'0':$('p-size').value+$('p-unit').value,duration:t?$('p-dur').value:'',flows:$('p-flows').value,count:'8',ping:$('p-ping').value};
+ const r=await fetch('/api/pdu',{method:'POST',body:JSON.stringify(b)});if(!r.ok){alert('send failed '+r.status);return;}
+ const j=await r.json();watch(j.queued,b);$('lv-state').textContent='queued…';$('lv-bar').style.width='0';$('lv-bar').style.background='#3B82F6';}
+let ACTIVE=null;
+async function abortPdu(){if(ACTIVE)await fetch('/api/pdu/abort',{method:'POST',body:JSON.stringify({id:ACTIVE.id})});$('lv-state').textContent='aborting…';}
+async function abortAll(){if(confirm('Stop every running transfer?'))await fetch('/api/pdu/abort',{method:'POST',body:JSON.stringify({id:'all'})});}
+function watch(id,spec){ACTIVE={id,spec};$('live').style.display='block';$('lv-final').textContent='';$('lv-title').textContent=`${(spec.proto||'').toUpperCase()} ${spec.src} → ${spec.dst}`;}
+function spark(samples,key,unit,color,ymin){const W=520,H=130,L=34,B=18,T=6;if(!samples.length)return'';const xs=samples.map(p=>p[0]),ys=samples.map(p=>p[1]);const xm=Math.max(...xs,5),ym=Math.max(...ys,ymin||1)*1.15;
+ const X=x=>L+x/xm*(W-L-6),Y=y=>H-B-y/ym*(H-B-T);let h='';for(let i=0;i<=3;i++){const v=ym*i/3;h+=`<line x1="${L}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#334155"/><text x="${L-4}" y="${Y(v)+3}" font-size="9" fill="#94A3B8" text-anchor="end">${v.toFixed(v<10?1:0)}</text>`;}
+ h+=`<text x="${W-6}" y="${H-4}" font-size="9" fill="#94A3B8" text-anchor="end">time (s) · ${unit}</text><polyline fill="none" stroke="${color}" stroke-width="2" points="${samples.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;return h;}
+function fmtB(b){return b>=1e9?(b/1e9).toFixed(2)+' GB':b>=1e6?(b/1e6).toFixed(2)+' MB':(b/1e3).toFixed(1)+' KB';}
+function drawLive(d){if(!d||!d.spec)return;const lv=d.live||{},run=(d.status=='running'||d.status=='starting'),res=d.result||{},sm=res.summary||{};
+ $('lv-state').textContent=d.status=='starting'?'starting…':run?'● transferring':d.status=='aborted'?'■ aborted':(res.ok?'✔ complete':'✘ failed');$('lv-state').style.color=run?'#38BDF8':d.status=='aborted'?'#F59E0B':(res.ok?'#10B981':'#EF4444');$('lv-abort').style.display=run?'inline-block':'none';
+ const tgt=lv.target_bytes||0,pct=lv.proto=='icmp'?(lv.rtts?Math.min(100,(lv.replies||lv.rtts.length)/Math.max(1,lv.count||8)*100):0):(tgt?Math.min(100,lv.sent_bytes/tgt*100):(run?(lv.duration?Math.min(100,lv.t/lv.duration*100):0):100));
+ $('lv-bar').style.width=(run?pct:100)+'%';$('lv-bar').style.background=run?'#3B82F6':(res.ok?'#10B981':'#EF4444');
+ let st='';const cell=(k,v)=>`<div style="background:#1E293B;padding:6px;border-radius:6px"><div style="color:#94A3B8;font-size:10px">${k}</div><b>${v}</b></div>`;
+ if(lv.proto=='icmp'){const r=lv.rtts||[];const nrep=lv.replies||r.length;const mean=r.length?r.reduce((a,b)=>a+b,0)/r.length:0;st=cell('replies',nrep)+cell('last RTT',r.length?r[r.length-1].toFixed(2)+' ms':'–')+cell('mean RTT',mean.toFixed(2)+' ms')+cell('max RTT',r.length?Math.max(...r).toFixed(2)+' ms':'–');
+  $('lv-chart').innerHTML=spark(r.map((v,i)=>[i*0.2,v]),'rtt','RTT ms','#F472B6',10);}
+ else{const avg=lv.t>0?lv.sent_bytes*8/lv.t/1e6:0,eta=(run&&tgt&&avg>0)?Math.max(0,(tgt-lv.sent_bytes)*8/(avg*1e6)):null;
+  st=cell('sent',fmtB(lv.sent_bytes||0)+(tgt?' / '+fmtB(tgt):''))+cell('speed now',(lv.mbps||0).toFixed(1)+' Mbps')+cell('average',avg.toFixed(1)+' Mbps')+cell(run?'elapsed / ETA':'elapsed',(lv.t||0).toFixed(1)+' s'+(eta!=null?' / '+eta.toFixed(0)+' s':''));
+  $('lv-chart').innerHTML=spark(lv.samples||[],'mbps','throughput Mbps','#38BDF8',20);}
+ $('lv-stats').innerHTML=st;
+ // controller view of this transfer's flows
+ let ctl='';if(LAST_STATE&&lv.dst_ip&&lv.base_port){const fl=(LAST_STATE.flows||[]).filter(f=>f.dst==lv.dst_ip&&f.dport>=lv.base_port&&f.dport<lv.base_port+(lv.flows||1));
+  if(fl.length){const el=fl.filter(f=>f.cls=='elephant').length;ctl=`Controller: ${fl.length} flow(s) tracked, <b style="color:${el?'#A855F7':'#10B981'}">${el?el+' demoted as ELEPHANT':'mouse/medium (express path)'}</b> · threshold ${LAST_STATE.threshold_mb} MB<br>path: ${fl[0].path||'default'}`;
+   TX_PATH=fl.map(f=>f.path).filter(Boolean);}else{ctl=run?'Controller: waiting to see the flow…':'';TX_PATH=[];}}
+ $('lv-ctl').innerHTML=ctl;
+ if(!run&&res.lines)$('lv-final').textContent=res.lines.join('\n');}
+let TX_PATH=[];
+async function xferPoll(){try{const d=await (await fetch('/api/pdu')).json();
+ $('mn').textContent=d.mininet?'● Mininet connected':'○ Mininet not running (start dc_fabric.py)';$('mn').style.color=d.mininet?'#10B981':'#EF4444';
+ if(ACTIVE){const p=await (await fetch('/api/pdu/'+ACTIVE.id)).json();if(p&&p.spec){drawLive(p);}}
+ $('runlist').innerHTML=d.running.length?'running: '+d.running.map(r=>`<a href="#" onclick="watch('${r.id}',${JSON.stringify(r.spec).replace(/"/g,'&quot;')});return false" style="margin-right:8px">${r.spec.src}→${r.spec.dst} ${r.spec.size||r.spec.duration+'s'} ${r.spec.flows>1?'×'+r.spec.flows:''}</a>`).join(''):'no transfers running';
+ if(!ACTIVE&&d.running.length)watch(d.running[0].id,d.running[0].spec);}catch(e){}setTimeout(xferPoll,400);}
+async function scLoad(){try{const d=await (await fetch('/api/scenarios')).json();$('sc').innerHTML=d.map(r=>`<tr><td>${r.name}</td><td>${r.category}</td><td>${r.run?r.p95:'–'}</td><td>${r.run?r.pct+'%':'not run'}</td><td>${r.run?r.dem:'–'}</td><td style="color:#94A3B8">${r.desc}</td></tr>`).join('');}catch(e){}setTimeout(scLoad,10000);}
+xferPoll();scLoad();tick();
+</script></body></html>

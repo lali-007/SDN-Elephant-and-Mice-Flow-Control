@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#FFFFFF;">
+<rect width="920" height="400" fill="#FFFFFF" rx="8"/>
+<text x="64" y="34" font-size="18" font-weight="700" fill="#1E293B">Link failure: PB1-PB2 bulk trunk down mid-transfer</text>
+<text x="64" y="54" font-size="12" fill="#64748B">Mice stay on the express plane; demoted elephant is rerouted by the controller (bulk-link utilisation divided by 5 to share the axis)</text>
+<line x1="64" x2="896" y1="344.0" y2="344.0" stroke="#E2E8F0"/>
+<text x="56" y="348.0" font-size="11" text-anchor="end" fill="#64748B">0</text>
+<line x1="64" x2="896" y1="293.6" y2="293.6" stroke="#E2E8F0"/>
+<text x="56" y="297.6" font-size="11" text-anchor="end" fill="#64748B">8</text>
+<line x1="64" x2="896" y1="243.2" y2="243.2" stroke="#E2E8F0"/>
+<text x="56" y="247.2" font-size="11" text-anchor="end" fill="#64748B">16</text>
+<line x1="64" x2="896" y1="192.8" y2="192.8" stroke="#E2E8F0"/>
+<text x="56" y="196.8" font-size="11" text-anchor="end" fill="#64748B">24</text>
+<line x1="64" x2="896" y1="142.4" y2="142.4" stroke="#E2E8F0"/>
+<text x="56" y="146.4" font-size="11" text-anchor="end" fill="#64748B">32</text>
+<line x1="64" x2="896" y1="92.0" y2="92.0" stroke="#E2E8F0"/>
+<text x="56" y="96.0" font-size="11" text-anchor="end" fill="#64748B">40</text>
+<text x="64.0" y="360" font-size="11" text-anchor="middle" fill="#64748B">0</text>
+<text x="159.0" y="360" font-size="11" text-anchor="middle" fill="#64748B">4</text>
+<text x="253.9" y="360" font-size="11" text-anchor="middle" fill="#64748B">8</text>
+<text x="348.9" y="360" font-size="11" text-anchor="middle" fill="#64748B">12</text>
+<text x="443.8" y="360" font-size="11" text-anchor="middle" fill="#64748B">16</text>
+<text x="538.8" y="360" font-size="11" text-anchor="middle" fill="#64748B">20</text>
+<text x="633.7" y="360" font-size="11" text-anchor="middle" fill="#64748B">24</text>
+<text x="728.7" y="360" font-size="11" text-anchor="middle" fill="#64748B">28</text>
+<text x="823.7" y="360" font-size="11" text-anchor="middle" fill="#64748B">32</text>
+<text x="480.0" y="388" font-size="12" text-anchor="middle" fill="#1E293B">time since probes started (s)</text>
+<text transform="translate(16,218.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#1E293B">RTT (ms) / scaled util</text>
+<line x1="64" x2="896" y1="281.0" y2="281.0" stroke="#0F172A" stroke-dasharray="6 4"/>
+<text x="892" y="276.0" font-size="11" text-anchor="end" fill="#0F172A">10 ms SLA</text>
+<line x1="349.0" x2="349.0" y1="92" y2="344" stroke="#DC2626" stroke-dasharray="3 3"/>
+<text x="353.0" y="104" font-size="10" fill="#DC2626">link down</text>
+<line x1="350.3" x2="350.3" y1="92" y2="344" stroke="#D97706" stroke-dasharray="3 3"/>
+<text x="354.3" y="118" font-size="10" fill="#D97706">reroute (+0.06 s)</text>
+<line x1="586.4" x2="586.4" y1="92" y2="344" stroke="#059669" stroke-dasharray="3 3"/>
+<text x="590.4" y="104" font-size="10" fill="#059669">link up</text>
+<polyline points="64.0,318.1 75.9,317.8 87.7,318.0 99.6,317.5 111.5,317.1 123.3,317.7 135.2,317.3 147.1,317.8 159.0,308.5 170.8,92.0 182.7,92.0 194.6,92.0 206.4,317.9 218.3,318.4 230.2,318.2 242.0,318.3 253.9,318.2 265.8,318.3 277.7,318.3 289.5,318.4 301.4,318.5 313.3,318.3 325.1,318.3 337.0,318.4 348.9,318.3 360.7,318.3 372.6,318.4 384.5,318.4 396.4,318.5 408.2,318.4 420.1,318.2 432.0,318.3 443.8,318.2 455.7,318.2 467.6,318.0 479.4,317.7 491.3,317.8 503.2,317.9 515.0,317.8 526.9,318.0 538.8,318.4 550.7,318.4 562.5,318.3 574.4,318.0 586.3,318.3 598.1,318.2 610.0,318.2 621.9,318.1 633.7,317.9 645.6,317.9 657.5,317.7 669.4,318.0 681.2,318.1 693.1,318.1 705.0,318.3 716.8,318.1 728.7,318.1 740.6,318.1 752.4,317.9 764.3,317.9 776.2,318.1 788.1,318.0 799.9,317.9 811.8,318.1 823.7,318.0 835.5,317.8 847.4,318.0 859.3,318.2 871.1,317.9" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="64.9,344.0 76.8,344.0 88.6,344.0 100.5,344.0 112.4,344.0 124.2,344.0 136.1,344.0 148.0,344.0 159.8,344.0 171.7,344.0 183.6,344.0 195.4,344.0 207.3,344.0 219.2,257.7 231.1,257.7 242.9,220.6 254.8,220.6 266.7,220.5 278.5,220.5 290.4,220.4 302.3,220.4 314.1,220.5 326.0,220.5 337.9,220.4 349.8,220.4 361.6,220.6 373.5,220.6 385.4,220.5 397.2,220.5 409.1,220.5 421.0,220.5 432.8,220.4 444.7,220.4 456.6,220.4 468.5,220.4 480.3,295.2 492.2,295.2 504.3,344.0 516.2,344.0 528.0,343.9 539.9,343.9 551.8,344.0 563.6,344.0 575.5,344.0 587.4,344.0 599.3,344.0 611.1,344.0 623.0,344.0 634.9,344.0 646.7,344.0 658.6,344.0 670.5,344.0 682.3,344.0 694.2,344.0 706.1,344.0 718.0,344.0 729.8,344.0 741.7,344.0 753.6,344.0 765.4,344.0 777.3,344.0 789.2,343.9 801.0,343.9 812.9,344.0 824.8,344.0 836.7,344.0 848.5,344.0 860.4,344.0 872.3,344.0 884.1,344.0 896.0,344.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="72" y="78" width="14" height="4" fill="#2563EB"/>
+<text x="92" y="84" font-size="11" fill="#1E293B">mice RTT (ms)</text>
+<rect x="193" y="78" width="14" height="4" fill="#7C3AED"/>
+<text x="213" y="84" font-size="11" fill="#1E293B">bulk-plane busiest link (%)</text>
+</svg>

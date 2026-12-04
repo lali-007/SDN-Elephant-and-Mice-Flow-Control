@@ -1,0 +1,18 @@
+{
+  "threshold_mb": 1000000000.0,
+  "poll_interval_s": 0.5,
+  "enable_meter": false,
+  "adaptive": false,
+  "topo": "fabric",
+  "start_epoch": 1795524126.7184088,
+  "total_demotions": 0,
+  "events": [],
+  "control_events": [
+    {
+      "t": 0.0,
+      "epoch": 1795524126.718407,
+      "kind": "info",
+      "msg": "Controller started: threshold=1e+09 MB, adaptive=off, meter=off"
+    }
+  ]
+}

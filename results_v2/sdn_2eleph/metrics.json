@@ -1,0 +1,86 @@
+{
+  "scenario": "sdn_2eleph",
+  "category": "success",
+  "desc": "Proactive scheduler (2 MB), 2 elephants",
+  "scheduler": {
+    "enabled": true,
+    "threshold_mb": 2.0,
+    "adaptive": false,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 11.59,
+  "loss_pct": 0.0,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.16,
+      "p50_ms": 4.1,
+      "p95_ms": 4.38,
+      "p99_ms": 4.44,
+      "max_ms": 4.46,
+      "jitter_ms": 0.12,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 160,
+      "mean_ms": 12.4,
+      "p50_ms": 4.06,
+      "p95_ms": 76.17,
+      "p99_ms": 109.69,
+      "max_ms": 116.0,
+      "jitter_ms": 8.45,
+      "pct_under_10ms": 87.5
+    },
+    "steady": {
+      "count": 52,
+      "mean_ms": 4.07,
+      "p50_ms": 4.04,
+      "p95_ms": 4.19,
+      "p99_ms": 4.31,
+      "max_ms": 4.34,
+      "jitter_ms": 0.06,
+      "pct_under_10ms": 100.0
+    },
+    "loaded": {
+      "count": 232,
+      "mean_ms": 9.82,
+      "p50_ms": 4.05,
+      "p95_ms": 60.07,
+      "p99_ms": 106.0,
+      "max_ms": 116.0,
+      "jitter_ms": 5.84,
+      "pct_under_10ms": 91.4
+    },
+    "sla_violation_s": 1.0
+  },
+  "rpc": {},
+  "bulk": {
+    "elephant": {
+      "flows": 2,
+      "mean_goodput_mbps": 20.85,
+      "sum_goodput_mbps": 41.71,
+      "mean_fct_s": 11.51,
+      "p95_fct_s": 11.52,
+      "max_fct_s": 11.53,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 2,
+    "elephant_demotions": 2,
+    "false_positive_demotions": 0,
+    "medium_or_swarm_demotions": 0,
+    "detect_delay_mean_s": 2.07,
+    "detect_delay_max_s": 2.07,
+    "install_latency_mean_ms": 7.3,
+    "distinct_bulk_paths": 2,
+    "reroutes": 0,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": null,
+    "adaptive_mode_entered": false,
+    "peak_primary_link_util": 0.976
+  },
+  "link_failure": {}
+}

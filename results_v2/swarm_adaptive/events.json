@@ -1,0 +1,975 @@
+{
+  "threshold_mb": 2.0,
+  "poll_interval_s": 0.5,
+  "enable_meter": false,
+  "adaptive": true,
+  "topo": "fabric",
+  "start_epoch": 1795523332.6080976,
+  "total_demotions": 30,
+  "events": [
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523340.6334393,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 53202,
+      "dport": 5301,
+      "bytes_at_detection": 1535748,
+      "mb_at_detection": 1.536,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.3,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523340.638424,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 37612,
+      "dport": 5201,
+      "bytes_at_detection": 1535550,
+      "mb_at_detection": 1.536,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 4.89,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523340.644759,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 56562,
+      "dport": 5200,
+      "bytes_at_detection": 1535076,
+      "mb_at_detection": 1.535,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 6.25,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795523340.6509604,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 40418,
+      "dport": 5300,
+      "bytes_at_detection": 1535010,
+      "mb_at_detection": 1.535,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.11,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.502,
+      "timestamp": 1795523341.1337817,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 37006,
+      "dport": 5202,
+      "bytes_at_detection": 1014914,
+      "mb_at_detection": 1.015,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 7.74,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.502,
+      "timestamp": 1795523341.1385667,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 43484,
+      "dport": 5302,
+      "bytes_at_detection": 840090,
+      "mb_at_detection": 0.84,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 4.7,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 8.502,
+      "timestamp": 1795523341.1443791,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 52994,
+      "dport": 5303,
+      "bytes_at_detection": 355770,
+      "mb_at_detection": 0.356,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 5.73,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 9.002,
+      "timestamp": 1795523341.6304965,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 55994,
+      "dport": 5203,
+      "bytes_at_detection": 1288606,
+      "mb_at_detection": 1.289,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.12,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 9.002,
+      "timestamp": 1795523341.6343987,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 60172,
+      "dport": 5304,
+      "bytes_at_detection": 656054,
+      "mb_at_detection": 0.656,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 3.83,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 9.002,
+      "timestamp": 1795523341.6395898,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 50374,
+      "dport": 5204,
+      "bytes_at_detection": 542640,
+      "mb_at_detection": 0.543,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.12,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 10.002,
+      "timestamp": 1795523342.6343992,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 33974,
+      "dport": 5306,
+      "bytes_at_detection": 1547756,
+      "mb_at_detection": 1.548,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 5.3,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 10.002,
+      "timestamp": 1795523342.639434,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 59458,
+      "dport": 5206,
+      "bytes_at_detection": 1168546,
+      "mb_at_detection": 1.169,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 4.96,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 10.002,
+      "timestamp": 1795523342.6461384,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 34892,
+      "dport": 5207,
+      "bytes_at_detection": 642032,
+      "mb_at_detection": 0.642,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 6.63,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 10.002,
+      "timestamp": 1795523342.652379,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 42206,
+      "dport": 5307,
+      "bytes_at_detection": 539312,
+      "mb_at_detection": 0.539,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.16,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.002,
+      "timestamp": 1795523343.6396358,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 41370,
+      "dport": 5309,
+      "bytes_at_detection": 1002312,
+      "mb_at_detection": 1.002,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.0,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.002,
+      "timestamp": 1795523343.6454759,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 42006,
+      "dport": 5209,
+      "bytes_at_detection": 871888,
+      "mb_at_detection": 0.872,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.76,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.002,
+      "timestamp": 1795523343.6509228,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 49040,
+      "dport": 5205,
+      "bytes_at_detection": 601166,
+      "mb_at_detection": 0.601,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.37,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.002,
+      "timestamp": 1795523343.6547775,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 60170,
+      "dport": 5305,
+      "bytes_at_detection": 564298,
+      "mb_at_detection": 0.564,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 3.78,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.502,
+      "timestamp": 1795523344.137488,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 42386,
+      "dport": 5208,
+      "bytes_at_detection": 433970,
+      "mb_at_detection": 0.434,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.19,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 11.502,
+      "timestamp": 1795523344.1436307,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 48240,
+      "dport": 5310,
+      "bytes_at_detection": 312954,
+      "mb_at_detection": 0.313,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.05,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 12.002,
+      "timestamp": 1795523344.638554,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 32958,
+      "dport": 5211,
+      "bytes_at_detection": 860828,
+      "mb_at_detection": 0.861,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.61,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 12.002,
+      "timestamp": 1795523344.6439433,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 58202,
+      "dport": 5312,
+      "bytes_at_detection": 791778,
+      "mb_at_detection": 0.792,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 5.31,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 12.002,
+      "timestamp": 1795523344.6503584,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 52248,
+      "dport": 5311,
+      "bytes_at_detection": 384668,
+      "mb_at_detection": 0.385,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 6.34,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 12.002,
+      "timestamp": 1795523344.657575,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 46716,
+      "dport": 5308,
+      "bytes_at_detection": 378678,
+      "mb_at_detection": 0.379,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 7.13,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 12.502,
+      "timestamp": 1795523345.1361134,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 46706,
+      "dport": 5210,
+      "bytes_at_detection": 367792,
+      "mb_at_detection": 0.368,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.57,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 13.003,
+      "timestamp": 1795523345.63768,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 56384,
+      "dport": 5314,
+      "bytes_at_detection": 964300,
+      "mb_at_detection": 0.964,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 5.91,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 13.003,
+      "timestamp": 1795523345.6449466,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 50032,
+      "dport": 5212,
+      "bytes_at_detection": 632030,
+      "mb_at_detection": 0.632,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 7.16,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 13.003,
+      "timestamp": 1795523345.649382,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 36704,
+      "dport": 5213,
+      "bytes_at_detection": 585560,
+      "mb_at_detection": 0.586,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 4.34,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 13.003,
+      "timestamp": 1795523345.6570468,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 37068,
+      "dport": 5214,
+      "bytes_at_detection": 419948,
+      "mb_at_detection": 0.42,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 7.58,
+      "reason": "adaptive-congestion"
+    },
+    {
+      "elapsed_s": 13.503,
+      "timestamp": 1795523346.139115,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 53340,
+      "dport": 5313,
+      "bytes_at_detection": 323650,
+      "mb_at_detection": 0.324,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000d",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 7.9,
+      "reason": "adaptive-congestion"
+    }
+  ],
+  "control_events": [
+    {
+      "t": 0.0,
+      "epoch": 1795523332.608096,
+      "kind": "info",
+      "msg": "Controller started: threshold=2 MB, adaptive=on, meter=off"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523340.6140583,
+      "kind": "mode",
+      "msg": "CONGESTION: primary link util 98% \u21d2 adaptive threshold 0.3 MB (top-4/poll)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523340.633473,
+      "kind": "demote",
+      "msg": "10.0.0.4:53202\u219210.0.0.10:5301 1.54 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523340.6384556,
+      "kind": "demote",
+      "msg": "10.0.0.2:37612\u219210.0.0.6:5201 1.54 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523340.644796,
+      "kind": "demote",
+      "msg": "10.0.0.2:56562\u219210.0.0.6:5200 1.54 MB \u21d2 s3 -> s9 -> s13 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795523340.6509912,
+      "kind": "demote",
+      "msg": "10.0.0.4:40418\u219210.0.0.10:5300 1.54 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 8.5,
+      "epoch": 1795523341.13382,
+      "kind": "demote",
+      "msg": "10.0.0.2:37006\u219210.0.0.6:5202 1.01 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 8.5,
+      "epoch": 1795523341.1385958,
+      "kind": "demote",
+      "msg": "10.0.0.4:43484\u219210.0.0.10:5302 0.84 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 8.5,
+      "epoch": 1795523341.1444128,
+      "kind": "demote",
+      "msg": "10.0.0.4:52994\u219210.0.0.10:5303 0.36 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 9.0,
+      "epoch": 1795523341.6305268,
+      "kind": "demote",
+      "msg": "10.0.0.2:55994\u219210.0.0.6:5203 1.29 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 9.0,
+      "epoch": 1795523341.6344228,
+      "kind": "demote",
+      "msg": "10.0.0.4:60172\u219210.0.0.10:5304 0.66 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 9.0,
+      "epoch": 1795523341.6396184,
+      "kind": "demote",
+      "msg": "10.0.0.2:50374\u219210.0.0.6:5204 0.54 MB \u21d2 s3 -> s9 -> s13 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 10.0,
+      "epoch": 1795523342.63443,
+      "kind": "demote",
+      "msg": "10.0.0.4:33974\u219210.0.0.10:5306 1.55 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 10.0,
+      "epoch": 1795523342.6394634,
+      "kind": "demote",
+      "msg": "10.0.0.2:59458\u219210.0.0.6:5206 1.17 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 10.0,
+      "epoch": 1795523342.6461682,
+      "kind": "demote",
+      "msg": "10.0.0.2:34892\u219210.0.0.6:5207 0.64 MB \u21d2 s3 -> s9 -> s13 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 10.0,
+      "epoch": 1795523342.6524062,
+      "kind": "demote",
+      "msg": "10.0.0.4:42206\u219210.0.0.10:5307 0.54 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 11.0,
+      "epoch": 1795523343.6396673,
+      "kind": "demote",
+      "msg": "10.0.0.4:41370\u219210.0.0.10:5309 1.00 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 11.0,
+      "epoch": 1795523343.6455069,
+      "kind": "demote",
+      "msg": "10.0.0.2:42006\u219210.0.0.6:5209 0.87 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 11.0,
+      "epoch": 1795523343.6509483,
+      "kind": "demote",
+      "msg": "10.0.0.2:49040\u219210.0.0.6:5205 0.60 MB \u21d2 s3 -> s9 -> s13 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 11.0,
+      "epoch": 1795523343.6547987,
+      "kind": "demote",
+      "msg": "10.0.0.4:60170\u219210.0.0.10:5305 0.56 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 11.5,
+      "epoch": 1795523344.1375256,
+      "kind": "demote",
+      "msg": "10.0.0.2:42386\u219210.0.0.6:5208 0.43 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 11.5,
+      "epoch": 1795523344.1436608,
+      "kind": "demote",
+      "msg": "10.0.0.4:48240\u219210.0.0.10:5310 0.31 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 12.0,
+      "epoch": 1795523344.6385884,
+      "kind": "demote",
+      "msg": "10.0.0.2:32958\u219210.0.0.6:5211 0.86 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 12.0,
+      "epoch": 1795523344.64397,
+      "kind": "demote",
+      "msg": "10.0.0.4:58202\u219210.0.0.10:5312 0.79 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 12.0,
+      "epoch": 1795523344.6503897,
+      "kind": "demote",
+      "msg": "10.0.0.4:52248\u219210.0.0.10:5311 0.38 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 12.0,
+      "epoch": 1795523344.6576037,
+      "kind": "demote",
+      "msg": "10.0.0.4:46716\u219210.0.0.10:5308 0.38 MB \u21d2 s4 -> s9 -> s13 -> s10 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 12.5,
+      "epoch": 1795523345.1361458,
+      "kind": "demote",
+      "msg": "10.0.0.2:46706\u219210.0.0.6:5210 0.37 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 13.0,
+      "epoch": 1795523345.6377208,
+      "kind": "demote",
+      "msg": "10.0.0.4:56384\u219210.0.0.10:5314 0.96 MB \u21d2 s4 -> s9 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 13.0,
+      "epoch": 1795523345.6449852,
+      "kind": "demote",
+      "msg": "10.0.0.2:50032\u219210.0.0.6:5212 0.63 MB \u21d2 s3 -> s9 -> s13 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 13.0,
+      "epoch": 1795523345.6494117,
+      "kind": "demote",
+      "msg": "10.0.0.2:36704\u219210.0.0.6:5213 0.59 MB \u21d2 s3 -> s9 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 13.0,
+      "epoch": 1795523345.657089,
+      "kind": "demote",
+      "msg": "10.0.0.2:37068\u219210.0.0.6:5214 0.42 MB \u21d2 s3 -> s9 -> s11 -> s10 -> s5 (adaptive-congestion)"
+    },
+    {
+      "t": 13.5,
+      "epoch": 1795523346.1391568,
+      "kind": "demote",
+      "msg": "10.0.0.4:53340\u219210.0.0.10:5313 0.32 MB \u21d2 s4 -> s9 -> s13 -> s11 -> s7 (adaptive-congestion)"
+    },
+    {
+      "t": 13.5,
+      "epoch": 1795523346.1540246,
+      "kind": "release",
+      "msg": "10.0.0.4:53202\u219210.0.0.10:5301 released (flow finished / idle)"
+    },
+    {
+      "t": 13.5,
+      "epoch": 1795523346.1698997,
+      "kind": "release",
+      "msg": "10.0.0.2:37612\u219210.0.0.6:5201 released (flow finished / idle)"
+    },
+    {
+      "t": 13.5,
+      "epoch": 1795523346.187613,
+      "kind": "release",
+      "msg": "10.0.0.2:56562\u219210.0.0.6:5200 released (flow finished / idle)"
+    },
+    {
+      "t": 13.5,
+      "epoch": 1795523346.206735,
+      "kind": "release",
+      "msg": "10.0.0.4:40418\u219210.0.0.10:5300 released (flow finished / idle)"
+    },
+    {
+      "t": 14.0,
+      "epoch": 1795523346.6520326,
+      "kind": "release",
+      "msg": "10.0.0.2:37006\u219210.0.0.6:5202 released (flow finished / idle)"
+    },
+    {
+      "t": 14.5,
+      "epoch": 1795523347.1497402,
+      "kind": "release",
+      "msg": "10.0.0.2:55994\u219210.0.0.6:5203 released (flow finished / idle)"
+    },
+    {
+      "t": 15.0,
+      "epoch": 1795523347.6494708,
+      "kind": "release",
+      "msg": "10.0.0.4:43484\u219210.0.0.10:5302 released (flow finished / idle)"
+    },
+    {
+      "t": 15.0,
+      "epoch": 1795523347.6705308,
+      "kind": "release",
+      "msg": "10.0.0.4:52994\u219210.0.0.10:5303 released (flow finished / idle)"
+    },
+    {
+      "t": 15.0,
+      "epoch": 1795523347.6857257,
+      "kind": "release",
+      "msg": "10.0.0.4:60172\u219210.0.0.10:5304 released (flow finished / idle)"
+    },
+    {
+      "t": 15.0,
+      "epoch": 1795523347.7029414,
+      "kind": "release",
+      "msg": "10.0.0.2:50374\u219210.0.0.6:5204 released (flow finished / idle)"
+    },
+    {
+      "t": 15.5,
+      "epoch": 1795523348.1493402,
+      "kind": "release",
+      "msg": "10.0.0.4:33974\u219210.0.0.10:5306 released (flow finished / idle)"
+    },
+    {
+      "t": 16.0,
+      "epoch": 1795523348.6168566,
+      "kind": "mode",
+      "msg": "Congestion cleared (util 0%) \u21d2 threshold back to 2 MB"
+    },
+    {
+      "t": 16.0,
+      "epoch": 1795523348.649127,
+      "kind": "release",
+      "msg": "10.0.0.2:59458\u219210.0.0.6:5206 released (flow finished / idle)"
+    },
+    {
+      "t": 16.0,
+      "epoch": 1795523348.667183,
+      "kind": "release",
+      "msg": "10.0.0.2:34892\u219210.0.0.6:5207 released (flow finished / idle)"
+    },
+    {
+      "t": 16.0,
+      "epoch": 1795523348.6840844,
+      "kind": "release",
+      "msg": "10.0.0.4:42206\u219210.0.0.10:5307 released (flow finished / idle)"
+    },
+    {
+      "t": 17.0,
+      "epoch": 1795523349.6475005,
+      "kind": "release",
+      "msg": "10.0.0.4:41370\u219210.0.0.10:5309 released (flow finished / idle)"
+    },
+    {
+      "t": 17.0,
+      "epoch": 1795523349.661502,
+      "kind": "release",
+      "msg": "10.0.0.2:42006\u219210.0.0.6:5209 released (flow finished / idle)"
+    },
+    {
+      "t": 17.0,
+      "epoch": 1795523349.6812205,
+      "kind": "release",
+      "msg": "10.0.0.2:49040\u219210.0.0.6:5205 released (flow finished / idle)"
+    },
+    {
+      "t": 17.0,
+      "epoch": 1795523349.6950974,
+      "kind": "release",
+      "msg": "10.0.0.4:60170\u219210.0.0.10:5305 released (flow finished / idle)"
+    },
+    {
+      "t": 18.0,
+      "epoch": 1795523350.654184,
+      "kind": "release",
+      "msg": "10.0.0.2:42386\u219210.0.0.6:5208 released (flow finished / idle)"
+    },
+    {
+      "t": 18.0,
+      "epoch": 1795523350.669676,
+      "kind": "release",
+      "msg": "10.0.0.4:48240\u219210.0.0.10:5310 released (flow finished / idle)"
+    },
+    {
+      "t": 18.0,
+      "epoch": 1795523350.6828241,
+      "kind": "release",
+      "msg": "10.0.0.2:32958\u219210.0.0.6:5211 released (flow finished / idle)"
+    },
+    {
+      "t": 18.0,
+      "epoch": 1795523350.6958318,
+      "kind": "release",
+      "msg": "10.0.0.4:58202\u219210.0.0.10:5312 released (flow finished / idle)"
+    },
+    {
+      "t": 18.5,
+      "epoch": 1795523351.1469557,
+      "kind": "release",
+      "msg": "10.0.0.4:56384\u219210.0.0.10:5314 released (flow finished / idle)"
+    },
+    {
+      "t": 19.0,
+      "epoch": 1795523351.6498592,
+      "kind": "release",
+      "msg": "10.0.0.4:52248\u219210.0.0.10:5311 released (flow finished / idle)"
+    },
+    {
+      "t": 19.0,
+      "epoch": 1795523351.665996,
+      "kind": "release",
+      "msg": "10.0.0.4:46716\u219210.0.0.10:5308 released (flow finished / idle)"
+    },
+    {
+      "t": 19.0,
+      "epoch": 1795523351.681224,
+      "kind": "release",
+      "msg": "10.0.0.2:46706\u219210.0.0.6:5210 released (flow finished / idle)"
+    },
+    {
+      "t": 19.0,
+      "epoch": 1795523351.696641,
+      "kind": "release",
+      "msg": "10.0.0.2:37068\u219210.0.0.6:5214 released (flow finished / idle)"
+    },
+    {
+      "t": 19.0,
+      "epoch": 1795523351.7130632,
+      "kind": "release",
+      "msg": "10.0.0.4:53340\u219210.0.0.10:5313 released (flow finished / idle)"
+    },
+    {
+      "t": 20.01,
+      "epoch": 1795523352.6502135,
+      "kind": "release",
+      "msg": "10.0.0.2:50032\u219210.0.0.6:5212 released (flow finished / idle)"
+    },
+    {
+      "t": 20.01,
+      "epoch": 1795523352.6641464,
+      "kind": "release",
+      "msg": "10.0.0.2:36704\u219210.0.0.6:5213 released (flow finished / idle)"
+    }
+  ]
+}

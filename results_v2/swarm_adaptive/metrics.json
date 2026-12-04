@@ -1,0 +1,86 @@
+{
+  "scenario": "swarm_adaptive",
+  "category": "boundary",
+  "desc": "Adaptive threshold + top-K shedding vs the same swarm",
+  "scheduler": {
+    "enabled": true,
+    "threshold_mb": 2.0,
+    "adaptive": true,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 7.78,
+  "loss_pct": 0.59,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.18,
+      "p50_ms": 4.09,
+      "p95_ms": 4.39,
+      "p99_ms": 4.48,
+      "max_ms": 4.59,
+      "jitter_ms": 0.13,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 156,
+      "mean_ms": 35.08,
+      "p50_ms": 4.3,
+      "p95_ms": 110.0,
+      "p99_ms": 121.9,
+      "max_ms": 123.0,
+      "jitter_ms": 37.26,
+      "pct_under_10ms": 57.1
+    },
+    "steady": {
+      "count": 20,
+      "mean_ms": 4.19,
+      "p50_ms": 4.1,
+      "p95_ms": 4.44,
+      "p99_ms": 4.56,
+      "max_ms": 4.59,
+      "jitter_ms": 0.16,
+      "pct_under_10ms": 100.0
+    },
+    "loaded": {
+      "count": 152,
+      "mean_ms": 35.89,
+      "p50_ms": 4.31,
+      "p95_ms": 110.8,
+      "p99_ms": 121.98,
+      "max_ms": 123.0,
+      "jitter_ms": 38.24,
+      "pct_under_10ms": 55.9
+    },
+    "sla_violation_s": 3.4
+  },
+  "rpc": {},
+  "bulk": {
+    "swarm": {
+      "flows": 30,
+      "mean_goodput_mbps": 9.35,
+      "sum_goodput_mbps": 280.41,
+      "mean_fct_s": 1.66,
+      "p95_fct_s": 3.37,
+      "max_fct_s": 3.75,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 30,
+    "elephant_demotions": 0,
+    "false_positive_demotions": 0,
+    "medium_or_swarm_demotions": 30,
+    "detect_delay_mean_s": null,
+    "detect_delay_max_s": null,
+    "install_latency_mean_ms": 5.8,
+    "distinct_bulk_paths": 6,
+    "reroutes": 0,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": null,
+    "adaptive_mode_entered": true,
+    "peak_primary_link_util": 0.986
+  },
+  "link_failure": {}
+}

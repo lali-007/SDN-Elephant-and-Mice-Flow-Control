@@ -1,0 +1,81 @@
+{
+  "threshold_mb": 2.0,
+  "poll_interval_s": 0.5,
+  "enable_meter": false,
+  "adaptive": false,
+  "topo": "fabric",
+  "start_epoch": 1795524083.0090835,
+  "total_demotions": 2,
+  "events": [
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795524091.0354543,
+      "src_ip": "10.0.0.4",
+      "dst_ip": "10.0.0.10",
+      "proto": 6,
+      "sport": 45104,
+      "dport": 5100,
+      "bytes_at_detection": 3907872,
+      "mb_at_detection": 3.908,
+      "secondary_path": [
+        "of:0000000000000004",
+        "of:0000000000000009",
+        "of:000000000000000b",
+        "of:0000000000000007"
+      ],
+      "install_latency_ms": 9.1,
+      "reason": "byte-threshold"
+    },
+    {
+      "elapsed_s": 8.002,
+      "timestamp": 1795524091.0411353,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "10.0.0.6",
+      "proto": 6,
+      "sport": 54356,
+      "dport": 5000,
+      "bytes_at_detection": 3905698,
+      "mb_at_detection": 3.906,
+      "secondary_path": [
+        "of:0000000000000003",
+        "of:0000000000000009",
+        "of:000000000000000a",
+        "of:0000000000000005"
+      ],
+      "install_latency_ms": 5.57,
+      "reason": "byte-threshold"
+    }
+  ],
+  "control_events": [
+    {
+      "t": 0.0,
+      "epoch": 1795524083.0090806,
+      "kind": "info",
+      "msg": "Controller started: threshold=2 MB, adaptive=off, meter=off"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795524091.0355022,
+      "kind": "demote",
+      "msg": "10.0.0.4:45104\u219210.0.0.10:5100 3.91 MB \u21d2 s4 -> s9 -> s11 -> s7 (byte-threshold)"
+    },
+    {
+      "t": 8.0,
+      "epoch": 1795524091.0411832,
+      "kind": "demote",
+      "msg": "10.0.0.2:54356\u219210.0.0.6:5000 3.91 MB \u21d2 s3 -> s9 -> s10 -> s5 (byte-threshold)"
+    },
+    {
+      "t": 24.01,
+      "epoch": 1795524107.041875,
+      "kind": "release",
+      "msg": "10.0.0.4:45104\u219210.0.0.10:5100 released (flow finished / idle)"
+    },
+    {
+      "t": 24.01,
+      "epoch": 1795524107.0519693,
+      "kind": "release",
+      "msg": "10.0.0.2:54356\u219210.0.0.6:5000 released (flow finished / idle)"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "scenario": "link_failure",
+  "category": "boundary",
+  "desc": "Bulk trunk PB1-PB2 fails 8 s in (no alternate bulk path -> fallback), restored 10 s later",
+  "scheduler": {
+    "enabled": true,
+    "threshold_mb": 2.0,
+    "adaptive": false,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 12.1,
+  "loss_pct": 0.15,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.19,
+      "p50_ms": 4.11,
+      "p95_ms": 4.43,
+      "p99_ms": 4.48,
+      "max_ms": 4.56,
+      "jitter_ms": 0.15,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 159,
+      "mean_ms": 13.8,
+      "p50_ms": 4.06,
+      "p95_ms": 76.99,
+      "p99_ms": 129.62,
+      "max_ms": 136.0,
+      "jitter_ms": 8.52,
+      "pct_under_10ms": 86.8
+    },
+    "steady": {
+      "count": 64,
+      "mean_ms": 4.07,
+      "p50_ms": 4.04,
+      "p95_ms": 4.2,
+      "p99_ms": 4.25,
+      "max_ms": 4.27,
+      "jitter_ms": 0.05,
+      "pct_under_10ms": 100.0
+    },
+    "loaded": {
+      "count": 243,
+      "mean_ms": 10.43,
+      "p50_ms": 4.05,
+      "p95_ms": 73.85,
+      "p99_ms": 114.25,
+      "max_ms": 136.0,
+      "jitter_ms": 5.58,
+      "pct_under_10ms": 91.4
+    },
+    "sla_violation_s": 1.1
+  },
+  "rpc": {},
+  "bulk": {
+    "elephant": {
+      "flows": 3,
+      "mean_goodput_mbps": 20.5,
+      "sum_goodput_mbps": 61.5,
+      "mean_fct_s": 11.71,
+      "p95_fct_s": 12.01,
+      "max_fct_s": 12.06,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 3,
+    "elephant_demotions": 3,
+    "false_positive_demotions": 0,
+    "medium_or_swarm_demotions": 0,
+    "detect_delay_mean_s": 1.57,
+    "detect_delay_max_s": 1.57,
+    "install_latency_mean_ms": 5.4,
+    "distinct_bulk_paths": 3,
+    "reroutes": 1,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": 0.06,
+    "adaptive_mode_entered": false,
+    "peak_primary_link_util": 0.978
+  },
+  "link_failure": {
+    "fail_epoch": 1795523435.0237417,
+    "restore_epoch": 1795523445.026765
+  }
+}

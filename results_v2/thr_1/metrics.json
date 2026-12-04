@@ -1,0 +1,95 @@
+{
+  "scenario": "thr_1",
+  "category": "sweep",
+  "desc": "Threshold sweep: 1 MB (2 elephants + 12 x 1.2 MB medium flows)",
+  "scheduler": {
+    "enabled": true,
+    "threshold_mb": 1.0,
+    "adaptive": false,
+    "meter": false
+  },
+  "bulk_start_s": 4.0,
+  "bulk_duration_s": 11.59,
+  "loss_pct": 0.0,
+  "mice": {
+    "baseline": {
+      "count": 76,
+      "mean_ms": 4.12,
+      "p50_ms": 4.06,
+      "p95_ms": 4.35,
+      "p99_ms": 4.39,
+      "max_ms": 4.39,
+      "jitter_ms": 0.1,
+      "pct_under_10ms": 100.0
+    },
+    "initial_0_8s": {
+      "count": 160,
+      "mean_ms": 12.85,
+      "p50_ms": 4.05,
+      "p95_ms": 38.91,
+      "p99_ms": 107.96,
+      "max_ms": 142.0,
+      "jitter_ms": 13.78,
+      "pct_under_10ms": 75.0
+    },
+    "steady": {
+      "count": 52,
+      "mean_ms": 4.07,
+      "p50_ms": 4.04,
+      "p95_ms": 4.22,
+      "p99_ms": 4.31,
+      "max_ms": 4.37,
+      "jitter_ms": 0.07,
+      "pct_under_10ms": 100.0
+    },
+    "loaded": {
+      "count": 232,
+      "mean_ms": 10.13,
+      "p50_ms": 4.05,
+      "p95_ms": 36.96,
+      "p99_ms": 90.91,
+      "max_ms": 142.0,
+      "jitter_ms": 9.51,
+      "pct_under_10ms": 82.8
+    },
+    "sla_violation_s": 2.0
+  },
+  "rpc": {},
+  "bulk": {
+    "elephant": {
+      "flows": 2,
+      "mean_goodput_mbps": 20.81,
+      "sum_goodput_mbps": 41.63,
+      "mean_fct_s": 11.53,
+      "p95_fct_s": 11.54,
+      "max_fct_s": 11.54,
+      "errors": 0
+    },
+    "medium": {
+      "flows": 12,
+      "mean_goodput_mbps": 23.04,
+      "sum_goodput_mbps": 276.47,
+      "mean_fct_s": 0.42,
+      "p95_fct_s": 0.43,
+      "max_fct_s": 0.43,
+      "errors": 0
+    }
+  },
+  "control": {
+    "demotions": 14,
+    "elephant_demotions": 2,
+    "false_positive_demotions": 12,
+    "medium_or_swarm_demotions": 12,
+    "detect_delay_mean_s": 1.05,
+    "detect_delay_max_s": 1.06,
+    "install_latency_mean_ms": 5.3,
+    "distinct_bulk_paths": 7,
+    "reroutes": 0,
+    "fallbacks": 0,
+    "fallback_delay_s": null,
+    "reroute_delay_s": null,
+    "adaptive_mode_entered": false,
+    "peak_primary_link_util": 0.982
+  },
+  "link_failure": {}
+}

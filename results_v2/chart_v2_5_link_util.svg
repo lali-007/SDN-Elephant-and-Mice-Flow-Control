@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#FFFFFF;">
+<rect width="920" height="400" fill="#FFFFFF" rx="8"/>
+<text x="64" y="34" font-size="18" font-weight="700" fill="#1E293B">Link utilisation, sdn_6eleph</text>
+<text x="64" y="54" font-size="12" fill="#64748B">From ONOS port statistics (1 s resolution)</text>
+<line x1="64" x2="896" y1="344.0" y2="344.0" stroke="#E2E8F0"/>
+<text x="56" y="348.0" font-size="11" text-anchor="end" fill="#64748B">0</text>
+<line x1="64" x2="896" y1="293.6" y2="293.6" stroke="#E2E8F0"/>
+<text x="56" y="297.6" font-size="11" text-anchor="end" fill="#64748B">22</text>
+<line x1="64" x2="896" y1="243.2" y2="243.2" stroke="#E2E8F0"/>
+<text x="56" y="247.2" font-size="11" text-anchor="end" fill="#64748B">44</text>
+<line x1="64" x2="896" y1="192.8" y2="192.8" stroke="#E2E8F0"/>
+<text x="56" y="196.8" font-size="11" text-anchor="end" fill="#64748B">66</text>
+<line x1="64" x2="896" y1="142.4" y2="142.4" stroke="#E2E8F0"/>
+<text x="56" y="146.4" font-size="11" text-anchor="end" fill="#64748B">88</text>
+<line x1="64" x2="896" y1="92.0" y2="92.0" stroke="#E2E8F0"/>
+<text x="56" y="96.0" font-size="11" text-anchor="end" fill="#64748B">110</text>
+<text x="64.0" y="360" font-size="11" text-anchor="middle" fill="#64748B">0</text>
+<text x="153.9" y="360" font-size="11" text-anchor="middle" fill="#64748B">4</text>
+<text x="243.8" y="360" font-size="11" text-anchor="middle" fill="#64748B">8</text>
+<text x="333.8" y="360" font-size="11" text-anchor="middle" fill="#64748B">12</text>
+<text x="423.7" y="360" font-size="11" text-anchor="middle" fill="#64748B">16</text>
+<text x="513.6" y="360" font-size="11" text-anchor="middle" fill="#64748B">20</text>
+<text x="603.5" y="360" font-size="11" text-anchor="middle" fill="#64748B">24</text>
+<text x="693.5" y="360" font-size="11" text-anchor="middle" fill="#64748B">28</text>
+<text x="783.4" y="360" font-size="11" text-anchor="middle" fill="#64748B">32</text>
+<text x="873.3" y="360" font-size="11" text-anchor="middle" fill="#64748B">36</text>
+<text x="480.0" y="388" font-size="12" text-anchor="middle" fill="#1E293B">controller time (s)</text>
+<text transform="translate(16,218.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#1E293B">utilisation (% of link capacity)</text>
+<polyline points="64.0,344.0 75.2,344.0 86.5,344.0 97.7,344.0 109.0,344.0 120.2,344.0 131.4,344.0 142.7,344.0 153.9,344.0 165.2,344.0 176.4,344.0 187.6,344.0 198.9,344.0 210.1,344.0 221.4,144.7 232.6,144.7 243.8,120.4 255.1,120.4 266.3,288.6 277.6,288.6 288.8,339.2 300.0,339.2 311.3,339.2 322.5,339.2 333.8,339.2 345.0,339.2 356.2,339.2 367.5,339.2 378.7,339.2 390.0,339.2 401.2,338.7 412.4,338.7 423.7,339.4 434.9,339.4 446.2,339.2 457.4,339.2 468.6,338.0 479.9,338.0 491.1,338.5 502.4,338.5 513.6,339.4 524.8,339.4 536.1,339.2 547.3,339.2 558.8,339.4 570.0,339.4 581.3,339.2 592.5,339.2 603.8,339.0 615.0,339.0 626.2,339.4 637.5,339.4 648.7,339.4 660.0,339.4 671.2,339.2 682.4,339.2 693.7,339.2 704.9,339.2 716.2,339.2 727.4,339.2 738.6,343.3 749.9,343.3 761.1,344.0 772.4,344.0 783.6,344.0 794.8,344.0 806.1,344.0 817.3,344.0 828.6,344.0 839.8,344.0 851.0,344.0 862.3,344.0 873.5,344.0 884.8,344.0 896.0,344.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="64.0,344.0 75.2,344.0 86.5,344.0 97.7,344.0 109.0,344.0 120.2,344.0 131.4,344.0 142.7,344.0 153.9,344.0 165.2,344.0 176.4,344.0 187.6,344.0 198.9,344.0 210.1,344.0 221.4,344.0 232.6,344.0 243.8,344.0 255.1,344.0 266.3,152.0 277.6,152.0 288.8,119.9 300.0,119.9 311.3,118.8 322.5,118.8 333.8,119.9 345.0,119.9 356.2,118.6 367.5,118.6 378.7,119.9 390.0,119.9 401.2,118.6 412.4,118.6 423.7,119.9 434.9,119.9 446.2,118.8 457.4,118.8 468.6,119.9 479.9,119.9 491.1,119.0 502.4,119.0 513.6,120.2 524.8,120.2 536.1,119.0 547.3,119.0 558.8,120.2 570.0,120.2 581.3,119.3 592.5,119.3 603.8,120.2 615.0,120.2 626.2,118.3 637.5,118.3 648.7,119.9 660.0,119.9 671.2,118.8 682.4,118.8 693.7,120.4 704.9,120.4 716.2,118.6 727.4,118.6 738.6,308.9 749.9,308.9 761.1,344.0 772.4,344.0 783.6,344.0 794.8,344.0 806.1,344.0 817.3,344.0 828.6,344.0 839.8,344.0 851.0,344.0 862.3,344.0 873.5,344.0 884.8,344.0 896.0,344.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="72" y="78" width="14" height="4" fill="#2563EB"/>
+<text x="92" y="84" font-size="11" fill="#1E293B">express plane, busiest link</text>
+<rect x="291" y="78" width="14" height="4" fill="#7C3AED"/>
+<text x="311" y="84" font-size="11" fill="#1E293B">bulk plane, busiest link</text>
+</svg>
